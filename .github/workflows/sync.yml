@@ -1,0 +1,40 @@
+name: Sync tool skills
+
+on:
+  schedule:
+    - cron: "17 9 * * *" # once a day, early morning US Eastern
+  workflow_dispatch: # the "Run workflow" button
+  push:
+    branches: [main]
+    paths: ["sync/**"]
+
+permissions:
+  contents: write
+
+concurrency: sync
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - name: Test the sync script
+        run: python3 -m unittest discover -s sync
+      - name: Copy the skills
+        id: copy
+        continue-on-error: true # save what worked first, then fail below
+        run: python3 sync/sync.py --message "$RUNNER_TEMP/message"
+      - name: Save what changed
+        run: |
+          git add -A tools
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -F "$RUNNER_TEMP/message"
+          git push || { git pull --rebase; git push; }
+      - name: Fail if something needs a person
+        if: steps.copy.outcome == 'failure'
+        run: |
+          echo "See the errors under 'Copy the skills'. Everything else was synced."
+          exit 1

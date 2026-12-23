@@ -1,0 +1,12 @@
+{
+  "joshua": {
+    "repo": "tdotlab/joshua",
+    "take": ["skills"],
+    "needs": "the Joshua MCP server, which lets an agent play PC games"
+  },
+  "wake": {
+    "repo": "tdotlab/wake",
+    "take": ["src/wake/starter/_system/skills"],
+    "needs": "a Wake vault"
+  }
+}
