@@ -1,0 +1,76 @@
+# Host notes
+
+Find the agent you are running in. Tool names change between versions; if they
+differ from these, trust the tools you actually have. If you can't tell whether
+nesting works, start as managed: a manager that can't start agents replies
+`NO-NESTING`.
+
+## Claude Code
+
+- **Managed.** Sub-agents can start their own, three layers deep by default. If
+  `CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH` is 1, run flat.
+- Use `general-purpose` for managers. A manager should run its sub-agents in the
+  foreground where the `Agent` tool allows it, so it can't finish before they do.
+- Start sub-agents with the `Agent` tool. Put independent ones in one message
+  so they run in parallel. Results come back on their own; don't poll.
+- `Explore` suits explorers. Use `general-purpose` for everyone else, because
+  checkers must write files and run commands. Don't use `fork` for a checker:
+  it inherits this conversation, which defeats the point.
+- **Models:** set per agent with the `Agent` tool's `model` (`haiku`, `sonnet`,
+  `opus`, `fable`) and `effort` (`low` to `max`; needs a recent version). Without
+  them, a sub-agent uses the model of whoever started it, so a manager must pass
+  them for its workers and checkers.
+- Don't suggest a weaker model for checkers than for workers.
+
+## Hermes
+
+- Use `delegate_task` with `tasks=[{goal, context}, ...]`. Children know only
+  what is in `goal` and `context`, plus project files such as AGENTS.md.
+- In a chat session the call returns at once and results arrive as a later
+  message. End your turn after delegating. One-shot and cron runs wait instead.
+- **Flat** by default, because children can't delegate. **Managed** if
+  `delegation.max_spawn_depth` in the Hermes config is 2 or more. Don't change
+  that setting yourself; tell the user it exists if the job is long.
+- At most 10 children at once by default.
+- **Models:** by default there is no choice per task. Every child uses
+  `delegation.model` from the config, or the main model if that is unset. If
+  `delegate_task` offers named options (the `advanced-delegation` plugin with
+  `model_map`), offer those for each level.
+- Long summaries can be cut off, so the report files matter.
+- Children don't survive `/stop`, `/new` or a restart. The run folder does:
+  resume from it.
+
+## Muse
+
+- **Managed.** Agents nest two levels below you, which is exactly manager, then
+  workers and checkers. The lowest level has no spawn tool, so nothing below a
+  manager can delegate. (Measured 2026-12-23.)
+- The tool is `subagent.spawn`, with the whole brief in `message`. It returns at
+  once and results arrive later. A manager must wait for every result before it
+  replies; tell it so in its brief.
+- **Models:** can't be set. Everything runs on Muse's main model.
+- Children don't see your conversation, but they do get your standing memory and
+  identity files. Don't save opinions about the run to memory while it is going,
+  or the checkers may read them.
+- Load this as a skill and use Muse's own sub-agents, which hand their results
+  back when finished. Don't add a monitor or schedule to wait for them.
+- Sub-agents share a small VM. Default to light, and run workers one at a time.
+- Keep the project and run folder in the persistent workspace, not a temp folder.
+
+## Antigravity
+
+- **Managed.** Sub-agents can nest up to 10 layers.
+- **Models:** a sub-agent definition can use `inherit`, `flash` or `pro`. Offer
+  those if your tools let you set them; otherwise everything inherits. Effort
+  can't be set per agent.
+- Its sandbox can block writes to `.git`, so expect uncommitted work.
+- Use its built-in sub-agents. This skill is a separate thing from the built-in
+  `/teamwork`; don't start that from here.
+
+## Anything else
+
+- Any tool that starts an agent with a fresh context will do.
+- **No sub-agents at all:** run light, with the user opening a fresh session for
+  each check and pointing it at the brief and role text. If everything has to
+  happen in one conversation, say plainly that the checks weren't independent,
+  and never call the result audited.

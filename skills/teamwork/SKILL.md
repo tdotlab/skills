@@ -1,0 +1,178 @@
+---
+name: teamwork
+description: Use when the user asks for teamwork or a team of agents on a big build, migration, refactor or research job, or to resume a teamwork run. Agrees on a brief, splits the job into milestones, and has separate agents try to break each one. Uses a lot of tokens, so don't start it just because a task is big.
+---
+
+# Teamwork
+
+Agree on what "done" means, split the job into milestones, hand the work to
+sub-agents, and let separate sub-agents try to prove it wrong.
+Being asked for this skill is permission to start sub-agents.
+
+One idea carries the whole thing: **whoever checks the work never sees the
+builder's reasoning.** Checkers get the brief, the code and the commands. They
+do not get the worker's report, your opinion, or a hint that it probably passes.
+
+Before starting, read `references/hosts.md` for the agent you are running in,
+and `references/roles.md` for the text to give each sub-agent.
+
+There are two ways to run, depending on whether the host lets a sub-agent start
+sub-agents of its own:
+
+- **Managed**, when it does. You are the **Sentinel**: you agree the brief, start
+  a fresh **manager** for each milestone, check its gates yourself, and start the
+  final auditor. The manager is the lead for that one milestone, then it is gone.
+  Read `references/sentinel.md` before section 3 and follow it.
+- **Flat**, when it doesn't. You are the lead for the whole run.
+
+"The lead" below means the manager in a managed run and you in a flat one. If you
+were started as a manager, your prompt says so: do sections 3 to 5 for your
+milestone only, and never start another manager.
+
+## 0. Is this the right tool?
+
+If one agent could finish the job in a sitting, say so and offer to just do it:
+even a one-function job costs several full agent sessions here.
+If the user still wants the team, use the light size.
+
+If the user says resume, or `.teamwork/` already holds a matching unfinished
+run, go to **Resuming**.
+
+## 1. Agree on the brief
+
+Look at the project first, so you only ask what it can't tell you. Then ask, in
+one message, with a suggested answer for each question:
+
+- What should exist at the end, and who is it for?
+- What must stay unchanged or out of scope?
+- How will each requirement be checked? Prefer a command that passes or fails.
+- Which shortcuts are off limits? (Examples: mocking the hard part, skipping
+  tests, adding a dependency, copying an existing implementation.)
+- Team size (below).
+- Which model and reasoning effort for each level: **managers** (managed runs),
+  **workers**, and **checkers**? Always ask this, even when the rest is clear,
+  unless the user already said. Offer only what `hosts.md` says this host can
+  set, name the real options, and suggest one for each level with a short reason.
+  Explorers use the workers' setting and the final auditor uses the checkers'.
+  If the host can't set them, say what everything will run on instead of asking.
+
+Write `.teamwork/<slug>/brief.md`: the user's request in their exact words, the
+goal, numbered requirements (R1, R2...) each with its check, limits, off-limits
+shortcuts, size, the model and effort for each level, and an estimate of how many sub-agents the run will start,
+allowing for one fix round per milestone and, if managed, one manager each.
+Show it and **wait for a yes**. If the request already contains an approved
+brief, or says to go ahead without questions, record that and continue.
+
+| Size | Per milestone | Use for |
+| --- | --- | --- |
+| light | 1 worker, 1 reviewer doing all three checks | one contained change; tight quota |
+| standard | 1-3 workers, critic, challenger, auditor | most projects |
+| heavy | up to 5 workers, two challengers with different angles, critic, auditor | migrations, risky systems |
+
+Default to light if the user mentions quota or cost, otherwise standard. Every
+size ends with a final auditor.
+
+## 2. Set up
+
+- In a Git repo: check for uncommitted work and leave it alone. Work on a new
+  branch, `teamwork/<slug>`. Add `.teamwork/` to `.git/info/exclude`. If
+  uncommitted work is in the way, ask.
+- Not in a repo, or the host blocks Git writes: work in the agreed folder, keep a
+  copy of the starting files in `scratch/` for comparison, and tell the user
+  nothing was committed. Don't create a repo or work around the block.
+- Run the existing tests once and record the result, so old failures aren't
+  blamed on the team.
+
+```
+.teamwork/<slug>/
+  brief.md      agreed goal; only the user changes it
+  plan.md       milestones, file ownership, order
+  progress.md   current state and next action; rewritten, kept short
+  log.md        one line per event: agent started, verdict, decision and why
+  work/         worker and explorer reports
+  gates/        one verdict file per check: M1-r1-critic.md
+  scratch/      throwaway scripts, one folder per sub-agent
+```
+
+Sub-agents write long results to these files and reply with a path and a
+sentence. Product code and real tests go in the project, never in `.teamwork/`.
+
+## 3. Plan
+
+For unfamiliar code, send 1-3 explorers (read-only) with different questions.
+Then write `plan.md`: milestones that each leave something working and
+checkable, the requirements each covers, and which files each worker owns. Two
+workers never own the same file at the same time. If they would, run them in
+order. Every requirement must belong to a milestone.
+
+## 4. Run each milestone
+
+1. **Build.** Start the workers. Independent ones go in parallel.
+2. **Look.** Confirm the files changed and the checks run. Don't review the
+   quality yourself; that is the gate's job.
+3. **Gate.** Start fresh checkers, in parallel where the host allows. Each
+   writes a verdict file that starts with `PASS` or `FAIL`. Compare the project
+   before and after: checkers must not change product code.
+4. **Fix.** On any FAIL, give the findings to a worker, then gate again with
+   **new** checkers. Rerun every gate the fix could affect, not only the one
+   that failed.
+5. **Record.** When all gates pass, commit on the branch if there is one, and
+   update `progress.md` and `log.md`.
+
+A missing verdict, a crash, or a check that couldn't run counts as FAIL. You
+may set aside a finding only by showing it is wrong, with a command and its
+output, and logging that. Read each verdict file in full, not just its first
+line: a PASS with no "Gaps" section, or with anything but "none" in it, or that
+mentions wrong behaviour elsewhere, is a FAIL. A gap gets fixed, or the user
+agrees to it. If nobody can be asked, fix it.
+
+Start every sub-agent with the model and effort the brief gives its level. If the
+host refuses one, tell the user (a manager replies `BLOCKED`); don't quietly
+switch.
+
+You don't write product code yourself. If a sub-agent dies, check what it left
+on disk before starting another.
+
+## 5. Keep your own head clear
+
+After each milestone, `progress.md` must let someone with no memory of this
+conversation carry on: what is done, what is open, the next action. If your
+context is filling up or the host is about to compact it, update that file. Then
+a manager replies `HANDOFF`, and the Sentinel starts a successor. In a flat run,
+or as the Sentinel, tell the user to start a new session with "teamwork resume
+<slug>".
+
+Tell the user briefly when a milestone finishes. Don't narrate every sub-agent.
+
+## 6. Final audit
+
+When every milestone has passed, start (as the Sentinel, if managed) one final auditor that has taken no part
+in the run. It checks every requirement from a clean start. A FAIL goes back to
+step 4. Only a PASS lets you say the job is done.
+
+Then report: what was built, each requirement with its check and result, what
+wasn't tested, findings set aside and why, sub-agents used, and where the work
+is. Leave merging to the user.
+
+## Stop and ask when
+
+- the same milestone fails its gates three times, counted in `gates/` across all
+  its managers
+- a requirement is wrong, impossible, or contradicts another
+- the work needs something the brief didn't cover: a new account or cost, a
+  deploy, a push, a deletion, a message to someone
+- the run is heading well past the estimated number of sub-agents
+
+A manager can't ask the user: it replies `BLOCKED` and the Sentinel asks.
+
+Say what is stuck, what was tried, and what you recommend. Never lower a check
+to get a pass. The host's own permission rules always apply, to you and to
+every sub-agent.
+
+## Resuming
+
+Read `brief.md`, `plan.md`, `progress.md`, the end of `log.md`, and the Git
+status. Trust the files and the code over anyone's memory. Rerun the last
+milestone's checks before building on it, then continue. As the Sentinel, do the
+check in `sentinel.md` on every milestone marked done, and leave the rest to a
+new manager. If several unfinished runs exist, ask which one.
