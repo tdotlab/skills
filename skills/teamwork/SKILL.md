@@ -18,18 +18,26 @@ and `references/roles.md` for the text to give each sub-agent. If the result is 
 answer, a report, a review or a proof instead of code, also read
 `references/non-code.md` before writing the brief.
 
-There are two ways to run, depending on whether the host lets a sub-agent start
-sub-agents of its own:
+There are three ways to run. The user picks one in section 1, from those the host
+allows:
 
-- **Managed**, when it does. You are the **Sentinel**: you agree the brief, start
-  a fresh **manager** for each milestone, check its gates yourself, and start the
-  final auditor. The manager is the lead for that one milestone, then it is gone.
-  Read `references/sentinel.md` before section 3 and follow it.
-- **Flat**, when it doesn't. You are the lead for the whole run.
+- **This session is the Sentinel** (the default where sub-agents can start their
+  own). You agree the brief, start a fresh **manager** for each milestone, check
+  its gates yourself, and start the final auditor. The manager is the lead for
+  that one milestone, then it is gone. Read `references/sentinel.md` before
+  section 3 and follow it.
+- **Separate Sentinel.** The same, but a sub-agent is the Sentinel, which leaves
+  this session free for other things. It needs three layers of sub-agents below
+  this session. Its questions reach the user through you. Follow "Separate
+  Sentinel" in `references/sentinel.md`.
+- **No Sentinel.** You are the lead for the whole run. The only choice where
+  sub-agents can't start their own. Cheapest, and fine for a small job, but
+  nobody double-checks the lead's gates until the final audit.
 
-"The lead" below means the manager in a managed run and you in a flat one. If you
-were started as a manager, your prompt says so: do sections 3 to 5 for your
-milestone only, and never start another manager.
+The first two are **managed** runs and the last is a **flat** run. "The lead"
+below means the manager in a managed run and you in a flat one. If you were
+started as a manager, your prompt says so: do sections 3 to 5 for your milestone
+only, and never start another manager.
 
 ## 0. Is this the right tool?
 
@@ -52,6 +60,9 @@ one message, with a suggested answer for each question:
   tests, adding a dependency, copying an existing implementation, handing the
   core work to an outside tool, reading the tests to work out expected answers.)
 - Team size (below).
+- Who is the Sentinel: this session, a separate one, or none? Offer only what
+  `hosts.md` allows, say which you suggest, and skip the question if only one is
+  possible.
 - Which model and reasoning effort for each level: **managers** (managed runs),
   **workers**, and **checkers**? Always ask this, even when the rest is clear,
   unless the user already said. Offer only what `hosts.md` says this host can
@@ -61,10 +72,12 @@ one message, with a suggested answer for each question:
 
 Write `.teamwork/<slug>/brief.md`: the user's request in their exact words, the
 goal, numbered requirements (R1, R2...) each with its check, limits, off-limits
-shortcuts, size, the model and effort for each level, and an estimate of how many sub-agents the run will start,
+shortcuts, size, who is the Sentinel, the model and effort for each level, and an estimate of how many sub-agents the run will start,
 allowing for one fix round per milestone and, if managed, one manager each.
-Show it and **wait for a yes**. If the request already contains an approved
-brief, or says to go ahead without questions, record that and continue.
+Show it and **wait for a yes**. A detailed request isn't a yes, and neither is
+being asked to use this skill. Skip the wait only if the request says to go ahead
+without questions, or includes a brief the user has already approved; record
+which. If another agent passed the job on, ask that agent.
 
 | Size | Per milestone | Use for |
 | --- | --- | --- |
@@ -129,6 +142,11 @@ line: a PASS with no "Gaps" section, or with anything but "none" in it, or that
 mentions wrong behaviour elsewhere, is a FAIL. A gap gets fixed, or the user
 agrees to it. If nobody can be asked, fix it.
 
+Fix a gap without making the tool worse at its job. If the behaviour is
+reasonable and the only problem is that the user isn't told, telling them, in the
+output or the docs, is the fix. A wrong result can't be documented away. Either
+way, new checkers decide whether it is closed.
+
 Start every sub-agent with the model and effort the brief gives its level. If the
 host refuses one, tell the user (a manager replies `BLOCKED`); don't quietly
 switch.
@@ -145,7 +163,11 @@ a manager replies `HANDOFF`, and the Sentinel starts a successor. In a flat run,
 or as the Sentinel, tell the user to start a new session with "teamwork resume
 <slug>".
 
-Tell the user briefly when a milestone finishes. Don't narrate every sub-agent.
+Keep the user posted. Give them one line when a worker finishes, a gate comes back
+(with what it found, if it failed), a fix round starts, a milestone passes, or
+something is taking much longer than expected. Update `progress.md` at the same
+points, so anyone who asks gets a current answer. A manager sends its lines up the
+way `hosts.md` says. Never send them to a checker.
 
 ## 6. Final audit
 

@@ -5,6 +5,11 @@ differ from these, trust the tools you actually have. If you can't tell whether
 nesting works, start as managed: a manager that can't start agents replies
 `NO-NESTING`.
 
+"Sentinel" lists the choices to offer in section 1. "Progress" is what to put in
+the manager's prompt for sending lines to the user's session. Where it says to use
+the file, managers only update `progress.md`, and you read it when a result
+arrives or the user asks.
+
 ## Claude Code
 
 - **Managed.** Sub-agents can start their own, three layers deep by default. If
@@ -21,6 +26,11 @@ nesting works, start as managed: a manager that can't start agents replies
   them, a sub-agent uses the model of whoever started it, so a manager must pass
   them for its workers and checkers.
 - Don't suggest a weaker model for checkers than for workers.
+- **Sentinel:** all three choices. A separate one uses all three default layers,
+  so it needs the limit at 3 or more.
+- **Progress:** `SendMessage` with `to: "main"`. It may need loading with
+  `ToolSearch` first. A message sent mid-run from a direct sub-agent arrived in a
+  test (2026-12-23); from deeper down it is untested.
 
 ## Codex
 
@@ -42,6 +52,11 @@ parameters of your `spawn_agent` tool:
   user.
 - A manager calls `wait_agent` until every agent it started has finished. A
   timeout only means nothing has arrived yet.
+- **Sentinel:** with `fork_turns`, all three, but a separate one and its manager
+  use two of the three default places, so suggest this session instead.
+- **Progress:** with `fork_turns`, `send_message` to the main thread, if the
+  manager can see its name. It doesn't wake an idle session, so the line may only
+  show at the next turn. Otherwise use the file.
 - Sub-agents get the session's sandbox and approval settings, and an action that
   needs an approval nobody can give fails.
 
@@ -55,6 +70,9 @@ parameters of your `spawn_agent` tool:
   `delegation.max_spawn_depth` in the Hermes config is 2 or more. Don't change
   that setting yourself; tell the user it exists if the job is long.
 - At most 10 children at once by default.
+- **Sentinel:** none at depth 1, this session at 2, any of the three at 3 or more.
+- **Progress:** use the file. Children can't send messages, though Hermes shows
+  some of their activity itself.
 - **Models:** by default there is no choice per task. Every child uses
   `delegation.model` from the config, or the main model if that is unset. If
   `delegate_task` offers named options (the `advanced-delegation` plugin with
@@ -72,6 +90,8 @@ parameters of your `spawn_agent` tool:
   once and results arrive later. A manager must wait for every result before it
   replies; tell it so in its brief.
 - **Models:** can't be set. Everything runs on Muse's main model.
+- **Sentinel:** this session or none. Two levels aren't enough for a separate one.
+- **Progress:** use the file.
 - Children don't see your conversation, but they do get your standing memory and
   identity files. Don't save opinions about the run to memory while it is going,
   or the checkers may read them.
@@ -86,6 +106,9 @@ parameters of your `spawn_agent` tool:
 - **Models:** a sub-agent definition can use `inherit`, `flash` or `pro`. Offer
   those if your tools let you set them; otherwise everything inherits. Effort
   can't be set per agent.
+- **Sentinel:** all three choices.
+- **Progress:** if the manager has a tool for messaging the agent that started it
+  or the main one, use that. Otherwise use the file.
 - Its sandbox can block writes to `.git`, so expect uncommitted work.
 - Use its built-in sub-agents. This skill is a separate thing from the built-in
   `/teamwork`; don't start that from here.
