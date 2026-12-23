@@ -29,11 +29,14 @@ For Hermes, clone the repo and list the folders you want under `skills.external_
 
 | Skill | Use it for |
 | --- | --- |
+| skill-maker | making, fixing and testing skills like these |
 | agent-builder | building a new agent, bot or automation |
 | agent-repair | fixing one that's broken, or that runs fine and is still useless |
 | agent-evolve | extending, migrating or tuning one that works |
 
-These began in [tdotlab/agent-builder](https://github.com/tdotlab/agent-builder). Here, the lines that only made sense in ChatGPT, Codex or Superpowers are gone, and a line asking for light process took their place.
+skill-maker is adapted from Anthropic's [skill-creator](https://github.com/anthropics/skills/tree/main/skills/skill-creator) under the Apache License 2.0, and reworked for any agent. [What changed](skills/skill-maker/NOTICE.md).
+
+The three agent skills began in [tdotlab/agent-builder](https://github.com/tdotlab/agent-builder). Here, the lines that only made sense in ChatGPT, Codex or Superpowers are gone, and a line asking for light process took their place.
 
 ## How the mirror works
 
