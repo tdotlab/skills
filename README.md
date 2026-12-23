@@ -30,11 +30,14 @@ For Hermes, clone the repo and list the folders you want under `skills.external_
 | Skill | Use it for |
 | --- | --- |
 | skill-maker | making, fixing and testing skills like these |
+| pdf-tools | reading, filling, making and changing PDFs, scans included |
 | agent-builder | building a new agent, bot or automation |
 | agent-repair | fixing one that's broken, or that runs fine and is still useless |
 | agent-evolve | extending, migrating or tuning one that works |
 
 skill-maker is adapted from Anthropic's [skill-creator](https://github.com/anthropics/skills/tree/main/skills/skill-creator) under the Apache License 2.0, and reworked for any agent. [What changed](skills/skill-maker/NOTICE.md).
+
+pdf-tools is new code, built on one idea each from the PDF skills by [Anthropic](https://github.com/anthropics/skills/tree/main/skills/pdf), [Nous Research](https://github.com/NousResearch/hermes-agent/tree/main/skills/productivity/pdf), [OpenAI](https://github.com/openai/skills/tree/main/skills/.curated/pdf) and [MiniMax](https://github.com/MiniMax-AI/skills/tree/main/skills/minimax-pdf). Its setup downloads PyMuPDF, which has its own license (AGPL-3.0). [Sources and licenses](skills/pdf-tools/NOTICE.md).
 
 The three agent skills began in [tdotlab/agent-builder](https://github.com/tdotlab/agent-builder). Here, the lines that only made sense in ChatGPT, Codex or Superpowers are gone, and a line asking for light process took their place.
 
