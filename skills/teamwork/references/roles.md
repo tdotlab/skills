@@ -2,6 +2,9 @@
 
 Sub-agents start with no memory of the conversation. Each one gets the shared
 header, then its role text, with every `<slot>` filled in using full paths.
+The texts below are written for code. For research, documents or math, add the
+matching role line and the "every kind" rules from `non-code.md`, and where they
+differ, those win.
 
 ## Shared header
 
@@ -57,8 +60,9 @@ Give every checker the shared header, its role, the milestone's requirements,
 the way to see the change (a diff command or file list), and this:
 
 > You did not build this and you owe it nothing. Don't edit product code or
-> tests; work on copies in your scratch folder. Don't read `work/`, `log.md` or
-> other verdicts. Start your file with `PASS` or `FAIL` alone on the first line.
+> tests; work on copies in your scratch folder. Don't read `work/`, `log.md`,
+> other verdicts, or any shared board or feed. Start your file with `PASS` or
+> `FAIL` alone on the first line.
 > For each finding give the requirement, file and line, exact steps to
 > reproduce, and expected against actual. Run things; don't settle for reading
 > when you could run it. If one of your own checks breaks, fix it and run it

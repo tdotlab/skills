@@ -42,7 +42,7 @@ pdf-tools is new code, built on one idea each from the PDF skills by [Anthropic]
 
 The three agent skills began in [tdotlab/agent-builder](https://github.com/tdotlab/agent-builder). Here, the lines that only made sense in ChatGPT, Codex or Superpowers are gone, and a line asking for light process took their place.
 
-teamwork follows the public description of Google Antigravity's [/teamwork](https://antigravity.google/docs/teamwork/), written from scratch to run inside other agents. It uses a lot of tokens. So far it has only been tested on small jobs in Antigravity; the notes for Claude Code, Codex, Hermes and Muse haven't been through a full run.
+teamwork follows the public description of Google Antigravity's [/teamwork](https://antigravity.google/docs/teamwork/), written from scratch to run inside other agents. It uses a lot of tokens. So far it has only been tested on small jobs in Antigravity; the notes for Claude Code, Codex, Hermes and Muse haven't been through a full run, and neither has the part for research, documents and math.
 
 ## How the mirror works
 

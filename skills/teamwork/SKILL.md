@@ -1,6 +1,6 @@
 ---
 name: teamwork
-description: Use when the user asks for teamwork or a team of agents on a big build, migration, refactor or research job, or to resume a teamwork run. Agrees on a brief, splits the job into milestones, and has separate agents try to break each one. Uses a lot of tokens, so don't start it just because a task is big.
+description: Use when the user asks for teamwork or a team of agents on a big build, migration, refactor or research job, a document review or a proof, or to resume a teamwork run. Agrees on a brief, splits the job into milestones, and has separate agents try to break each one. Uses a lot of tokens, so don't start it just because a task is big.
 ---
 
 # Teamwork
@@ -14,7 +14,9 @@ builder's reasoning.** Checkers get the brief, the code and the commands. They
 do not get the worker's report, your opinion, or a hint that it probably passes.
 
 Before starting, read `references/hosts.md` for the agent you are running in,
-and `references/roles.md` for the text to give each sub-agent.
+and `references/roles.md` for the text to give each sub-agent. If the result is an
+answer, a report, a review or a proof instead of code, also read
+`references/non-code.md` before writing the brief.
 
 There are two ways to run, depending on whether the host lets a sub-agent start
 sub-agents of its own:
@@ -47,7 +49,8 @@ one message, with a suggested answer for each question:
 - What must stay unchanged or out of scope?
 - How will each requirement be checked? Prefer a command that passes or fails.
 - Which shortcuts are off limits? (Examples: mocking the hard part, skipping
-  tests, adding a dependency, copying an existing implementation.)
+  tests, adding a dependency, copying an existing implementation, handing the
+  core work to an outside tool, reading the tests to work out expected answers.)
 - Team size (below).
 - Which model and reasoning effort for each level: **managers** (managed runs),
   **workers**, and **checkers**? Always ask this, even when the rest is clear,
