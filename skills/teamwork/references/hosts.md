@@ -22,6 +22,29 @@ nesting works, start as managed: a manager that can't start agents replies
   them for its workers and checkers.
 - Don't suggest a weaker model for checkers than for workers.
 
+## Codex
+
+The model you run on decides which sub-agent system you get. Look at the
+parameters of your `spawn_agent` tool:
+
+- **It has `fork_turns`: managed.** Sub-agents can start their own. **Pass
+  `fork_turns: "none"` every time.** The default, `all`, hands over the whole
+  conversation, so a checker would read the builder's reasoning.
+- **It has `fork_context`: flat**, unless `agents.max_depth` in the config is 2 or
+  more. Leave `fork_context` off, for the same reason.
+- **Models:** pass `model` and `reasoning_effort` when you start each agent, if
+  the tool shows them. Otherwise everything uses the parent's, or
+  `agents.default_subagent_model` and `agents.default_subagent_reasoning_effort`.
+- With `fork_turns`, the default may allow only three sub-agents to work at once,
+  and a manager is one of them. Start checkers one or two at a time. If a start
+  is refused for being at the limit, wait and retry; that is not a failed check.
+  `agents.max_concurrent_threads_per_session` raises it, but leave that to the
+  user.
+- A manager calls `wait_agent` until every agent it started has finished. A
+  timeout only means nothing has arrived yet.
+- Sub-agents get the session's sandbox and approval settings, and an action that
+  needs an approval nobody can give fails.
+
 ## Hermes
 
 - Use `delegate_task` with `tasks=[{goal, context}, ...]`. Children know only
