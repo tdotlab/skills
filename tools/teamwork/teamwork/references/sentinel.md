@@ -53,7 +53,7 @@ a finding is what this check is for.
 
 When the user chose one, this session does sections 1 and 2, saves
 `scratch/brief-approved.md`, and starts the Sentinel in the background with its
-text from `roles.md`, using the managers' model and effort. Then:
+text from `roles.md` and the model and effort the brief gives the Sentinel. Then:
 
 - Pass progress lines on to the user. If they ask how it's going, read
   `progress.md`.
