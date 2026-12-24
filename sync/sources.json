@@ -8,5 +8,10 @@
     "repo": "tdotlab/wake",
     "take": ["src/wake/starter/_system/skills"],
     "needs": "a Wake vault"
+  },
+  "teamwork": {
+    "repo": "tdotlab/teamwork",
+    "take": ["skills"],
+    "needs": "an agent that can start sub-agents"
   }
 }

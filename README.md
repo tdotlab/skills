@@ -34,7 +34,6 @@ For Hermes, clone the repo and list the folders you want under `skills.external_
 | agent-builder | building a new agent, bot or automation |
 | agent-repair | fixing one that's broken, or that runs fine and is still useless |
 | agent-evolve | extending, migrating or tuning one that works |
-| teamwork | running a big job as a team of sub-agents, with reviewers who try to break each step |
 
 skill-maker is adapted from Anthropic's [skill-creator](https://github.com/anthropics/skills/tree/main/skills/skill-creator) under the Apache License 2.0, and reworked for any agent. [What changed](skills/skill-maker/NOTICE.md).
 
@@ -42,7 +41,7 @@ pdf-tools is new code, built on one idea each from the PDF skills by [Anthropic]
 
 The three agent skills began in [tdotlab/agent-builder](https://github.com/tdotlab/agent-builder). Here, the lines that only made sense in ChatGPT, Codex or Superpowers are gone, and a line asking for light process took their place.
 
-teamwork follows the public description of Google Antigravity's [/teamwork](https://antigravity.google/docs/teamwork/), written from scratch to run inside other agents. It uses a lot of tokens. So far it has been tested on small jobs in Antigravity and one short research job in Muse. The notes for Claude Code, Codex and Hermes haven't been through a full run, and neither have the separate Sentinel or the parts for documents and math.
+[Teamwork](https://github.com/tdotlab/teamwork), for running a big job as a team of sub-agents, now has its own repo and a Hermes plugin. Its skill is mirrored under `tools/teamwork`.
 
 ## How the mirror works
 
