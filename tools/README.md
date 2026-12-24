@@ -29,3 +29,15 @@ npx skills add tdotlab/skills/tools/wake -g
 | brain | The owner's second brain, a shared Obsidian vault of Markdown notes that every agent reads and writes. |
 | brain-ingest | Ingest sources into the owner's second brain (Obsidian vault): files dropped in inbox/, a URL, a pasted article, a transcript, notes, an... |
 | brain-lint | Health check and maintenance pass over the owner's second brain (Obsidian vault): dead links, orphan notes, notes missing from the index,... |
+
+## teamwork
+
+Needs an agent that can start sub-agents. From [tdotlab/teamwork](https://github.com/tdotlab/teamwork).
+
+```sh
+npx skills add tdotlab/skills/tools/teamwork -g
+```
+
+| Skill | What it says it is for |
+| --- | --- |
+| teamwork | Use when the user asks for teamwork or a team of agents on a big build, migration, refactor or research job, a document review or a proof,... |
