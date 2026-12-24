@@ -1,0 +1,253 @@
+/* Shared monochrome, Dark-Mode-safe stylesheet for Send to Kindle and KOReader.
+ * Body foreground and background remain unset so e-ink readers render native black
+ * in Light Mode and invert cleanly in Dark Mode.
+ */
+
+html {
+  font-size: 100%;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  line-height: 1.5;
+  orphans: 2;
+  widows: 2;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}
+
+/* Strictly monochrome text: never allow browser/reader blue links or colored headings */
+a,
+a:link,
+a:visited,
+a:hover,
+a:active,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+li,
+blockquote,
+figcaption,
+th,
+td,
+code,
+pre,
+span,
+em,
+strong,
+sup,
+sub {
+  color: inherit;
+}
+
+a,
+a:link,
+a:visited {
+  text-decoration: underline;
+}
+
+a[epub|type="noteref"],
+a.noteref {
+  text-decoration: none;
+  font-size: 0.78em;
+  vertical-align: super;
+  line-height: 0;
+}
+
+/* Headings and pagination hygiene */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-weight: 700;
+  line-height: 1.25;
+  break-after: avoid;
+  page-break-after: avoid;
+  hyphens: none;
+  -webkit-hyphens: none;
+}
+
+h1 {
+  font-size: 1.55em;
+  margin: 1.6em 0 0.8em 0;
+}
+
+h2 {
+  font-size: 1.28em;
+  margin: 1.4em 0 0.6em 0;
+}
+
+h3 {
+  font-size: 1.12em;
+  margin: 1.2em 0 0.45em 0;
+}
+
+h4 {
+  font-size: 1.02em;
+  margin: 1em 0 0.35em 0;
+}
+
+/* Document class: Novel / Narrative Nonfiction */
+.doc-novel p {
+  margin: 0;
+  text-indent: 1.2em;
+  text-align: justify;
+}
+
+.doc-novel h1 + p,
+.doc-novel h2 + p,
+.doc-novel h3 + p,
+.doc-novel .scene-break + p,
+.doc-novel .chapter-opener + p,
+.doc-novel p.first {
+  text-indent: 0;
+}
+
+.doc-novel .chapter-opener {
+  text-align: center;
+  margin: 2.2em 0 1.4em 0;
+}
+
+.doc-novel .scene-break {
+  text-align: center;
+  text-indent: 0;
+  margin: 1.2em 0;
+  letter-spacing: 0.35em;
+}
+
+/* Document class: Scientific Paper / Technical Report */
+.doc-paper p {
+  margin: 0 0 0.75em 0;
+  text-indent: 0;
+}
+
+.doc-paper .abstract {
+  margin: 1em 0 1.4em 0;
+  padding: 0.65em 0.9em;
+  border-top: 1px solid currentColor;
+  border-bottom: 1px solid currentColor;
+  font-size: 0.94em;
+}
+
+.doc-paper .references p,
+.doc-paper .references li {
+  font-size: 0.9em;
+  padding-left: 1.5em;
+  text-indent: -1.5em;
+  margin-bottom: 0.45em;
+}
+
+/* Document class: Textbook / Reference */
+.doc-textbook p {
+  margin: 0 0 0.75em 0;
+  text-indent: 0;
+}
+
+.doc-textbook .callout,
+.doc-textbook .exercise {
+  margin: 1.1em 0;
+  padding: 0.65em 0.9em;
+  border-left: 3px solid currentColor;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+/* Shared blocks: quotes, figures, tables, code, footnotes */
+blockquote {
+  margin: 1em 1.4em;
+  padding-left: 0.8em;
+  border-left: 2px solid currentColor;
+}
+
+figure {
+  margin: 1.2em 0;
+  text-align: center;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+figure img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+figcaption {
+  font-size: 0.88em;
+  font-style: italic;
+  margin-top: 0.45em;
+  text-align: left;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1em 0;
+  font-size: 0.9em;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+th,
+td {
+  border-top: 1px solid currentColor;
+  border-bottom: 1px solid currentColor;
+  padding: 0.35em 0.5em;
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  font-weight: 700;
+  border-bottom-width: 2px;
+}
+
+code,
+pre {
+  font-family: monospace;
+  font-size: 0.9em;
+}
+
+pre {
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  padding: 0.6em 0.8em;
+  border: 1px solid currentColor;
+  margin: 0.9em 0;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid currentColor;
+  margin: 1.2em auto;
+  width: 40%;
+}
+
+aside[epub|type="footnote"],
+.footnote {
+  font-size: 0.88em;
+  margin: 0.6em 0;
+}
+
+/* Cover page */
+body.cover-page {
+  margin: 0;
+  padding: 0;
+  text-align: center;
+}
+
+body.cover-page img {
+  max-width: 100%;
+  max-height: 100vh;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
