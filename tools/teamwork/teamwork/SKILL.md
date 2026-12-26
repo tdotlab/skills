@@ -133,7 +133,8 @@ size ends with a final auditor.
   progress.md   current state and next action; rewritten, kept short
   log.md        one line per event: agent started, verdict, decision and why
   work/         worker and explorer reports
-  gates/        one verdict file per check: M1-r1-critic.md
+  gates/        one verdict file per check: M1-critic-k7.md. End it with random
+                characters, never a round number: the checker sees the name
   scratch/      throwaway scripts, one folder per sub-agent
 ```
 

@@ -37,7 +37,8 @@ The Sentinel needs no profile: this session does it, and stays free between card
 
 - `assignee`: the profile. `workspace_kind`: `dir`. `workspace_path`: the project's
   full path. Without those two it works in a temp folder that gets deleted.
-- `title`: `M1 r1 worker: reader`, `M1 r1 critic`, `M1 manager step 2`.
+- `title`: `M1 r1 worker: reader`, `M1 critic k7`, `M1 manager step 2`. A checker's
+  ends like its verdict file, with random characters and no round number.
 - `body`: the shared header and the role text from `roles.md`, filled in, then the
   "Card rules" below. The profile knows nothing else about its job.
 - `idempotency_key`: the title. Hermes restarts a card that crashed or hit a rate

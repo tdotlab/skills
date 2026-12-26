@@ -36,6 +36,7 @@ team owns, and tell the user if what they ask for would.
 Don't take the manager's word for it. Open the files:
 
 - Every gate the size calls for has a verdict in `gates/` from the latest round.
+  `log.md` says which those are; the file names don't.
 - Read each of those in full. The first line is `PASS`, there is a "Gaps"
   section, and it says "none". A PASS that describes wrong behaviour is a FAIL.
 - Nothing in the product changed after those verdicts were written. Compare the
