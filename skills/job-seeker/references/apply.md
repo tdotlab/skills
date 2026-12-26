@@ -1,8 +1,3 @@
----
-name: job-apply
-description: Drafts an application for one specific job - a tailored resume, a short cover note, answers to the form's questions and questions for the employer - using only what the person has really done. Use when someone wants to apply, asks for help with a resume, CV or cover letter for a job, is stuck on an application question, or needs a message to a recruiter. Drafts only, never submits or sends.
----
-
 # Draft an application
 
 Everything in the draft must be true and traceable to something the person told you. They are the one who has to explain it later.

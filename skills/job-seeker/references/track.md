@@ -1,8 +1,3 @@
----
-name: job-track
-description: Keeps the record of jobs a person has seen, turned down, applied to or heard back from, so no job is shown twice and nothing is forgotten. Use when someone says they applied, got an interview, an offer or a rejection, asks where things stand or who to follow up with, wants to skip a job, or whenever a job search or check has results to save.
----
-
 # Track jobs
 
 The record is `~/job-seeker/<name>/jobs.jsonl`, one job to a line. If you can't write files, keep the same facts in the memory you have.

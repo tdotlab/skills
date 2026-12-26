@@ -1,22 +1,17 @@
----
-name: job-find
-description: Finds open jobs that fit one person, on employers' own hiring pages and job boards, and checks that each is still open. Use when someone asks for jobs, looks for work, wants to see what is new, or asks whether a company is hiring, for themselves or someone they are helping, even if they just say "anything out there for me?". Not for writing a job ad, hiring someone, or general pay and career questions.
----
-
 # Find jobs
 
 Two failures ruin a job search: throwing out a good job on its title or location label, and passing on a job that is closed or was never open to this person. Both cost the person real chances and hours, and they can't see either one happen.
 
 ## Before searching
 
-1. Read the profile at `~/job-seeker/<name>/profile.md`. With none, use the job-profile skill first, or ask for the work, the place and the deal breakers.
+1. Read the profile at `~/job-seeker/<name>/profile.md`. With none, follow `references/profile.md` first, or ask for the work, the place and the deal breakers.
 2. Read `jobs.jsonl` in the same folder if it exists, so you don't show what has been seen.
-3. If you can run Python and it can reach the internet, `scripts/jobs.py` in this skill's folder reads live boards and pages:
+3. If you can run Python and it can reach the internet, `SKILL_DIR/scripts/jobs.py` reads live boards and pages:
 
 ```
-python scripts/jobs.py board gh:NAME lv:NAME ab:NAME --words word,word   # openings on employers' boards
-python scripts/jobs.py remote "job title" --country VN                   # or --worldwide
-python scripts/jobs.py page URL URL --save FOLDER                        # is it open now, and the full text
+python SKILL_DIR/scripts/jobs.py board gh:NAME lv:NAME ab:NAME --words word,word   # openings on employers' boards
+python SKILL_DIR/scripts/jobs.py remote "job title" --country VN                   # or --worldwide
+python SKILL_DIR/scripts/jobs.py page URL URL --save FOLDER                        # is it open now, and the full text
 ```
 
 ## Search
@@ -50,7 +45,7 @@ So load the employer's own page for each job you keep, and take the shift, place
 
 If a job was posted more than three months ago, say so. It may be open and nobody reading.
 
-Then judge the full text with the job-check skill, starting with what the person would do all day, since a fitting title can sit on other work. Without that skill, compare the text with each deal breaker, quote the line that settles it, and call anything unstated a maybe.
+Then judge the full text with `references/check.md`, starting with what the person would do all day, since a fitting title can sit on other work.
 
 Stop at ten jobs worth showing, or when new searches only bring back jobs you have seen. Two or three finds mean you stopped early more often than that the market is empty, so before you settle for them, go through the titles, towns and large employers you haven't tried.
 
@@ -70,4 +65,4 @@ The first line says how many you are showing and which one to start with, an ope
 
 End with how many you opened, how many you dropped and why, any sites you couldn't reach, and how many more are in the record. If nothing fits, say so, and say which deal breaker removed the most.
 
-Record every job you opened, dropped ones too, as the job-track skill says.
+Record every job you opened, dropped ones too, as `references/track.md` says.

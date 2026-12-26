@@ -34,13 +34,9 @@ For Hermes, clone the repo and list the folders you want under `skills.external_
 | agent-builder | building a new agent, bot or automation |
 | agent-repair | fixing one that's broken, or that runs fine and is still useless |
 | agent-evolve | extending, migrating or tuning one that works |
-| job-profile | setting up who a job search is for: the work, the place and the deal breakers |
-| job-find | finding open jobs that fit that person, on employers' own pages |
-| job-check | reading a whole posting and saying apply, maybe or no, with the line that decided it |
-| job-track | keeping the record of jobs seen, turned down and applied to |
-| job-apply | drafting a resume, cover note and form answers. It never sends anything |
+| job-seeker | finding jobs one person can actually get, checking postings, tracking them and drafting applications. It never sends anything |
 
-The five job skills work together and keep their notes in `~/job-seeker/<first name>/` on your own machine, never here.
+job-seeker keeps its notes in `~/job-seeker/<first name>/` on your own machine, never here.
 
 skill-maker is adapted from Anthropic's [skill-creator](https://github.com/anthropics/skills/tree/main/skills/skill-creator) under the Apache License 2.0, and reworked for any agent. [What changed](skills/skill-maker/NOTICE.md).
 

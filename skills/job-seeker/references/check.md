@@ -1,8 +1,3 @@
----
-name: job-check
-description: Checks whether one person could really get and would take a job, by reading the whole posting against their profile and quoting the lines that decide it. Use when someone shares a job posting or link, even with nothing more than "thoughts?", asks if they qualify or can apply from where they live, wonders if a job is a scam, or has a batch of postings to sort.
----
-
 # Check a job
 
 Give each posting one of three verdicts, and back it with the posting's own words.
@@ -47,4 +42,4 @@ For each job: title and company, the verdict, the quote that decided it, and for
 
 For a batch, finish one posting before you open the next, and write down its file or link, company, title and verdict together, because it's easy to pin one job's verdict on its neighbour. Before you answer, count them: every posting has one verdict, beside its own company, and none is missing or there twice. Then group them as apply, maybe, no. Give each no one line with its quote. Always show the maybes.
 
-Record the results as the job-track skill says, if there is a place to keep them.
+Record the results as `references/track.md` says, if there is a place to keep them.
