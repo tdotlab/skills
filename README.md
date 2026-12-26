@@ -30,6 +30,7 @@ For Hermes, clone the repo and list the folders you want under `skills.external_
 | Skill | Use it for |
 | --- | --- |
 | skill-maker | making, fixing and testing skills like these |
+| skill-finder | finding a skill someone already made, and checking it before it's installed |
 | pdf-tools | reading, filling, making and changing PDFs, scans included |
 | agent-builder | building a new agent, bot or automation |
 | agent-repair | fixing one that's broken, or that runs fine and is still useless |

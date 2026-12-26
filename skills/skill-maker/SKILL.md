@@ -28,10 +28,10 @@ If the answer isn't a skill, say why in a sentence and give the better option. F
 
 ### 2. Look for one that already exists
 
-Look in this order: the skills already installed, the user's own collection, the GitHub account of whoever makes the tool or service (many publish a `skills` folder), then a web search.
+If you have the skill-finder skill, use it for this step. If not, look in this order: the skills already installed, the user's own collection, the GitHub account of whoever makes the tool or service (many publish a `skills` folder), then a web search.
 
 - **One covers the job:** recommend it and stop. Read all of it before you do, scripts included, because a skill can tell an agent to do anything.
-- **One covers part of the job:** tell the user what it misses, then make a small skill for what they asked.
+- **One covers part of the job, or the good parts are spread over several:** tell the user what's missing, then make a small skill for what they asked, in step 4's template, using what you read.
 - **None fits, or you can't search:** say so in a line and go on.
 
 Leave a borrowed skill as its maker wrote it, so that updates still work. If you copy from one, check that its license allows it and keep the license with the copy.
