@@ -45,7 +45,7 @@ pdf-tools is new code, built on one idea each from the PDF skills by [Anthropic]
 
 The three agent skills began in [tdotlab/agent-builder](https://github.com/tdotlab/agent-builder). Here, the lines that only made sense in ChatGPT, Codex or Superpowers are gone, and a line asking for light process took their place.
 
-[Teamwork](https://github.com/tdotlab/teamwork), for running a big job as a team of sub-agents, now has its own repo and a Hermes plugin. Its skill is mirrored under `tools/teamwork`.
+Teamwork, for running a big job as a team of sub-agents, is now a mode of [Vesp](https://github.com/tdotlab/vesp).
 
 ## How the mirror works
 
